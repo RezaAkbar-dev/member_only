@@ -1,24 +1,26 @@
 require('dotenv').config();
 
-const pool = require("./db/pool");
+const express = require("express");
+const path = require("path");
 
-async function testDatabaseConnection(){
-    try {
-        const result = await pool.query(
-            `
-                SELECT 
-                 current_database() AS database_name,
-                 NOW() AS current_time
-            `
-        );
+const indexRouter = require("./routes/indexRouter");
 
-        console.log("Database connection successful!");
-        console.log(result.rows[0]);
-    } catch (error) {
-        console.error("Database connection failed:", error.message);
-    } finally {
-        await pool.end();
-    }
-}
+const app = express();
+const PORT = process.env.PORT || 3000;
 
-testDatabaseConnection();
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname,"views"));
+
+app.use(express.urlencoded({extended:true}));
+app.use(express.json());
+app.use(express.static(path.join(__dirname,"public")));
+
+app.use("/",indexRouter);
+
+app.use((req,res) => {
+    res.status(404).send("Page not found");
+}) 
+
+app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`)
+})
