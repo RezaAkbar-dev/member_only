@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Members | Members Only</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main>
+        <h1>Welcome, <%= user.first_name %>!</h1>
+
+        <p>You have successfully accessed the members page.</p>
+
+        <p>
+            Name:
+            <%= user.first_name %> <%= user.last_name %>
+        </p>
+
+        <p>Email: <%= user.email %></p>
+
+        <p>
+            Membership:
+            <%= user.is_member ? "Member" : "Not a member" %>
+        </p>
+
+        <form action="/log-out" method="POST">
+            <button type="submit">Log Out</button>
+        </form>
+    </main>
+</body>
+</html>
