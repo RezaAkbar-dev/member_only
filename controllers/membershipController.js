@@ -32,7 +32,12 @@ async function postJoinClub(req, res, next){
     }
 }
 
+function getMemberArena(req, res){
+    res.render("membership/members-area");
+}
+
 module.exports = {
     getJoinClub,
     postJoinClub,
+    getMemberArena,
 }
