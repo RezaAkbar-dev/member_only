@@ -9,6 +9,7 @@ const passport = require("./config/passport");
 const express = require("express");
 const path = require("path");
 const authRouter = require("./routes/authRouter");
+const membershipRouter = require("./routes/membershipRouter");
 
 const indexRouter = require("./routes/indexRouter");
 const { cookie } = require('express-validator');
@@ -64,6 +65,7 @@ app.use((req, res, next) => {
 
 app.use("/",indexRouter);
 app.use("/",authRouter);
+app.use("/", membershipRouter);
 
 app.use((req,res) => {
     res.status(404).send("Page not found");

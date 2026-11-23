@@ -1,4 +1,5 @@
 const pool = require("../db/pool");
+const { route } = require("../routes/indexRouter");
 
 async function findUserByEmail(email){
     const result = await pool.query(
@@ -68,9 +69,28 @@ async function findUserById(id){
     return result.rows[0];
 }
 
+async function updateUserMembership(userId){
+    const result = await pool.query(
+        `
+            UPDATE users
+            SET is_member = TRUE
+            WHERE id = $1
+            RETURNING 
+                id,
+                first_name,
+                last_name,
+                email,
+                is_member
+        `, [userId]
+    );
+
+    return result.rows[0];
+}
+
 module.exports = {
     findUserByEmail,
     createUser,
     findUserByEmailForAuth,
-    findUserById
+    findUserById,
+    updateUserMembership
 }

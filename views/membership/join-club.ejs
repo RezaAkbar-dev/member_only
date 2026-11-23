@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Join Club | Members Only</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main>
+        <h1>Join the Clubhouse</h1>
+
+        <p>
+            Enter the secret passcode to become a club member.
+        </p>
+
+        <% if (alreadyMember) { %>
+            <div class="success">
+                You are already a club member!
+            </div>
+        <% } else { %>
+
+            <% if (error) { %>
+                <div class="error">
+                    Incorrect passcode. Please try again.
+                </div>
+            <% } %>
+
+            <% if (success) { %>
+                <div class="success">
+                    Congratulations! You are now a club member.
+                </div>
+            <% } %>
+
+            <form action="/join-club" method="POST">
+                <div>
+                    <label for="passcode">Secret Passcode</label>
+                    <input
+                        type="password"
+                        id="passcode"
+                        name="passcode"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Join Club</button>
+            </form>
+
+        <% } %>
+
+        <p>
+            <a href="/">Back to Home</a>
+        </p>
+    </main>
+</body>
