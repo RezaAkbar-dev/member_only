@@ -24,12 +24,12 @@ async function getAllMessages(){
 async function createMessage({title, text, userId}){
     const result = await pool.query(
         `
-            INSERT messages(
+            INSERT INTO messages(
                 title,
                 text,
                 user_id
             )
-            VALUE ($1, $2, $3)
+            VALUES ($1, $2, $3)
             RETURNING id, title, text, created_at, user_id
         `, [title, text, userId]
     );

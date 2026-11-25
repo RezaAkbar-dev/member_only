@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Message | Members Only</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main>
+        <h1>Create a Message</h1>
+
+        <% if (errors.length > 0) { %>
+            <div>
+                <h2>Please fix the following errors:</h2>
+
+                <ul>
+                    <% errors.forEach(error => { %>
+                        <li><%= error.msg %></li>
+                    <% }) %>
+                </ul>
+            </div>
+        <% } %>
+
+        <form action="/messages/new" method="POST">
+            <div>
+                <label for="title">Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    maxlength="150"
+                    value="<%= oldInput.title %>"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="text">Message</label>
+                <textarea
+                    id="text"
+                    name="text"
+                    rows="8"
+                    maxlength="5000"
+                    required
+                ><%= oldInput.text %></textarea>
+            </div>
+
+            <button type="submit">Publish Message</button>
+        </form>
+
+        <p><a href="/messages">Cancel</a></p>
+    </main>
+</body>
+</html>
