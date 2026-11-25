@@ -54,8 +54,23 @@ async function postNewMessage(req,res,next){
     }
 }
 
+async function postDeleteMessage(req, res, next) {
+    try {
+        const deleted = await messageModel.deleteMessageById(req.params.id);
+
+        if(!deleted){
+            return res.status(404).send("Message not found.");
+        }
+
+        return res.redirect("/messages");
+    } catch (error) {
+        next(error);
+    }
+}
+
 module.exports = {
     getMessages,
     getNewMessage,
     postNewMessage,
+    postDeleteMessage,
 }

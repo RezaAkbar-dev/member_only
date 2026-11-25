@@ -3,6 +3,7 @@ const messageController = require("../controllers/messageController");
 
 const {requireAuth, requireAdmin} = require("../middlewares/authMiddleware");
 const {messageValidation}  = require("../validators/messageValidator");
+const {messageIdValidation}  = require("../validators/messageDeleteValidator");
 
 const messageRouter = Router();
 
@@ -31,5 +32,12 @@ messageRouter.get(
         res.send("Admin access granted.");
     }
 )
+
+messageRouter.post(
+    "/:id/delete",
+    requireAdmin,
+    messageIdValidation,
+    messageController.postDeleteMessage
+);
 
 module.exports = messageRouter;

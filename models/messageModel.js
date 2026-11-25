@@ -37,7 +37,20 @@ async function createMessage({title, text, userId}){
     return result.rows[0];
 }
 
+async function deleteMessageById(messageId){
+    const result = await pool.query(
+        `
+            DELETE FROM messages
+            WHERE id = $1
+            RETURNING id
+        `,[messageId]
+    );
+
+    return result.rowCount > 0;
+}
+
 module.exports = {
     getAllMessages,
     createMessage,
+    deleteMessageById,
 }
