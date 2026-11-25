@@ -10,6 +10,7 @@ const express = require("express");
 const path = require("path");
 const authRouter = require("./routes/authRouter");
 const membershipRouter = require("./routes/membershipRouter");
+const messageRouter = require("./routes/messageRouter");
 
 const indexRouter = require("./routes/indexRouter");
 const { cookie } = require('express-validator');
@@ -66,6 +67,7 @@ app.use((req, res, next) => {
 app.use("/",indexRouter);
 app.use("/",authRouter);
 app.use("/", membershipRouter);
+app.use("/messages", messageRouter);
 
 app.use((req,res) => {
     res.status(404).send("Page not found");

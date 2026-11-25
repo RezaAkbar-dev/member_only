@@ -1,6 +1,6 @@
 const pool = require("../db/pool");
 
-async function getAllMessage(){
+async function getAllMessages(){
     const result = await pool.query(
         `
             SELECT
@@ -13,8 +13,8 @@ async function getAllMessage(){
                 users.last_name
             FROM messages
             INNER JOIN users
-                ON message.user_id = users.id
-            ORDER BY message.created_at DESC
+                ON messages.user_id = users.id
+            ORDER BY messages.created_at DESC
         `
     );
 
@@ -38,6 +38,6 @@ async function createMessage({title, text, userId}){
 }
 
 module.exports = {
-    getAllMessage,
+    getAllMessages,
     createMessage,
 }
