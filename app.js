@@ -1,5 +1,9 @@
 require('dotenv').config();
 
+if (!process.env.SESSION_SECRET) {
+    throw new Error("SESSION_SECRET is required.");
+}
+
 const session = require("express-session")
 const PgSession = require("connect-pg-simple")(session);
 
@@ -13,7 +17,6 @@ const membershipRouter = require("./routes/membershipRouter");
 const messageRouter = require("./routes/messageRouter");
 
 const indexRouter = require("./routes/indexRouter");
-const { cookie } = require('express-validator');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -72,6 +75,16 @@ app.use("/messages", messageRouter);
 app.use((req,res) => {
     res.status(404).send("Page not found");
 }) 
+
+app.use((error, req, res, next) => {
+    console.log(error);
+
+    if (res.headersSent) {
+        return next(error);
+    }
+
+    res.status(500).send("Terjadi kesalahan pada server.");
+})
 
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`)

@@ -56,6 +56,12 @@ async function postNewMessage(req,res,next){
 
 async function postDeleteMessage(req, res, next) {
     try {
+        const errors = validationResult(req);
+
+        if(!errors.isEmpty()){
+            return res.status(400).send("Invalid message ID.");
+        }
+
         const deleted = await messageModel.deleteMessageById(req.params.id);
 
         if(!deleted){

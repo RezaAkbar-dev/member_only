@@ -25,13 +25,13 @@ messageRouter.post(
     messageController.postNewMessage
 );
 
-messageRouter.get(
-    "/admin-test",
-    requireAdmin,
-    (req, res) => {
-        res.send("Admin access granted.");
-    }
-)
+// messageRouter.get(
+//     "/admin-test",
+//     requireAdmin,
+//     (req, res) => {
+//         res.send("Admin access granted.");
+//     }
+// )
 
 messageRouter.post(
     "/:id/delete",
