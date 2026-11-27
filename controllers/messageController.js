@@ -1,7 +1,6 @@
 const {validationResult} = require("express-validator");
 
 const messageModel = require("../models/messageModel");
-const { renderFile } = require("ejs");
 
 async function getMessages(req, res, next){
     try {
@@ -54,7 +53,7 @@ async function postNewMessage(req,res,next){
     }
 }
 
-async function postDeleteMessage(req, res, next) {
+async function deleteMessage(req, res, next) {
     try {
         const errors = validationResult(req);
 
@@ -78,5 +77,5 @@ module.exports = {
     getMessages,
     getNewMessage,
     postNewMessage,
-    postDeleteMessage,
+    deleteMessage,
 }

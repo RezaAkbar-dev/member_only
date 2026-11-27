@@ -33,11 +33,11 @@ messageRouter.post(
 //     }
 // )
 
-messageRouter.post(
-    "/:id/delete",
+messageRouter.delete(
+    "/:id",
     requireAdmin,
     messageIdValidation,
-    messageController.postDeleteMessage
+    messageController.deleteMessage
 );
 
 module.exports = messageRouter;

@@ -15,6 +15,7 @@ const path = require("path");
 const authRouter = require("./routes/authRouter");
 const membershipRouter = require("./routes/membershipRouter");
 const messageRouter = require("./routes/messageRouter");
+const methodOverride = require("method-override");
 
 const indexRouter = require("./routes/indexRouter");
 
@@ -26,6 +27,7 @@ app.set("views", path.join(__dirname,"views"));
 
 app.use(express.urlencoded({extended:true}));
 app.use(express.json());
+app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname,"public")));
 
 // PostgreSQL Session Store
