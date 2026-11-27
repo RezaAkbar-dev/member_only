@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= message.title %></title>
+</head>
+<body>
+    <h1><%= message.title %></h1>
+
+    <p><%= message.text %></p>
+
+    <p>
+        Author:
+        <%= message.first_name %>
+        <%= message.last_name %>
+    </p>
+
+    <p>
+        Created at:
+        <%= new Date(message.created_at).toLocaleString() %>
+    </p>
+
+    <a href="/messages">Back to messages</a>
+</body>
+</html>

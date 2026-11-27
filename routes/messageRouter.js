@@ -10,7 +10,7 @@ const messageRouter = Router();
 messageRouter.get(
     "/",
     messageController.getMessages
-)
+);
 
 messageRouter.get(
     "/new",
@@ -23,6 +23,12 @@ messageRouter.post(
     requireAuth,
     messageValidation,
     messageController.postNewMessage
+);
+
+messageRouter.get(
+    "/:id",
+    messageIdValidation,
+    messageController.getMessageById
 );
 
 // messageRouter.get(

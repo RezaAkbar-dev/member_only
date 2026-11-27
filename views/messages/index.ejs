@@ -59,6 +59,10 @@
                             }) %>
                         </p>
 
+                        <a href="/messages/<%= message.id %>">
+                            View details
+                        </a>
+
                         <% if (currentUser && currentUser.is_admin) { %>
                             <form
                                 action="/messages/<%= message.id %>?_method=DELETE"

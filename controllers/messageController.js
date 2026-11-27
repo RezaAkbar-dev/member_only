@@ -24,6 +24,28 @@ function getNewMessage(req, res){
     });
 }
 
+async function getMessageById(req,res,next){
+    try {
+        const errors = validationResult(req);
+
+        if(!errors.isEmpty()){
+            return res.status(400).send("Invalid message ID.");
+        }
+
+        const message = await messageModel.getMessageId(req.params.id);
+
+        if(!message){
+            return res.status(404).send("Message not found.");
+        }
+
+        return res.render("messages/show", {
+            message,
+        })
+    } catch (error) {
+        next(error);
+    }
+}
+
 async function postNewMessage(req,res,next){
     try {
         const errors = validationResult(req);
@@ -78,4 +100,5 @@ module.exports = {
     getNewMessage,
     postNewMessage,
     deleteMessage,
+    getMessageById,
 }

@@ -49,8 +49,30 @@ async function deleteMessageById(messageId){
     return result.rowCount > 0;
 }
 
+async function getMessageId(messageId){
+    const result = await pool.query(
+        `
+            SELECT
+                messages.id,
+                messages.title,
+                messages.text,
+                messages.created_at,
+                messages.user_id,
+                users.first_name,
+                users.last_name
+            FROM messages
+            INNER JOIN users
+                ON messages.user_id = users.id
+            WHERE messages.id = $1
+        `,[messageId]
+    );
+
+    return result.rows[0];
+}
+
 module.exports = {
     getAllMessages,
     createMessage,
     deleteMessageById,
+    getMessageId,
 }
