@@ -1,0 +1,38 @@
+### 1. Request Login (Form URL Encoded)
+# Klik Send Request di bawah ini. Cookie connect.sid otomatis tersimpan di memori REST Client.
+POST http://localhost:3000/log-in
+Content-Type: application/x-www-form-urlencoded
+
+email=reza.test@example.com&password=Members123!
+
+###
+
+### 2. Pengujian PUT (Update seluruh field)
+# Cookie session dari langkah 1 otomatis ikut terkirim di sini
+PUT http://localhost:3000/messages/3
+Content-Type: application/json
+
+{
+    "title": "Judul PUT",
+    "text": "Isi pesan setelah PUT"
+}
+
+###
+
+### 2b. Cek hasil PUT dengan GET
+GET http://localhost:3000/messages/3
+
+###
+
+### 3. Pengujian PATCH (Update sebagian field saja)
+PATCH http://localhost:3000/messages/3
+Content-Type: application/json
+
+{
+  "title": "Judul PATCH"
+}
+
+###
+
+### 3b. Cek hasil PATCH dengan GET
+GET http://localhost:3000/messages/3

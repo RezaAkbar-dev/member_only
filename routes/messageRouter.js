@@ -4,6 +4,7 @@ const messageController = require("../controllers/messageController");
 const {requireAuth, requireAdmin} = require("../middlewares/authMiddleware");
 const {messageValidation}  = require("../validators/messageValidator");
 const {messageIdValidation}  = require("../validators/messageDeleteValidator");
+const {patchMessageValidation, putMessageValidation} = require("../validators/messageUpdateValidator");
 
 const messageRouter = Router();
 
@@ -44,6 +45,22 @@ messageRouter.delete(
     requireAdmin,
     messageIdValidation,
     messageController.deleteMessage
+);
+
+messageRouter.put(
+    "/:id",
+    requireAdmin,
+    messageIdValidation,
+    putMessageValidation,
+    messageController.putMessage
+);
+
+messageRouter.patch(
+    "/:id",
+    requireAdmin,
+    messageIdValidation,
+    patchMessageValidation,
+    messageController.patchMessage
 );
 
 module.exports = messageRouter;

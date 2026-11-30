@@ -70,9 +70,41 @@ async function getMessageId(messageId){
     return result.rows[0];
 }
 
+async function updateMessageById(messageId, {title,text}){
+    const result = await pool.query(
+        `
+            UPDATE messages
+            SET
+                title = $1,
+                text = $2
+            WHERE id = $3
+            RETURNING id,title,text, created_at, user_id
+        `, [title, text, messageId]
+    );
+
+    return result.rows[0];
+}
+
+async function patchMessageById(messageId, {title, text}){
+    const result = await pool.query(
+        `
+            UPDATE messages
+            SET
+                title = COALESCE($1, title),
+                text = COALESCE($2, text)
+            WHERE id = $3
+            RETURNING id, title, text, user_id
+        `, [title ?? null, text ?? null, messageId]
+    )
+
+    return result.rows[0];
+}
+
 module.exports = {
     getAllMessages,
     createMessage,
     deleteMessageById,
     getMessageId,
+    updateMessageById,
+    patchMessageById,
 }

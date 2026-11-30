@@ -95,10 +95,59 @@ async function deleteMessage(req, res, next) {
     }
 }
 
+async function putMessage(req, res, next){
+    try {
+        const errors = validationResult(req);
+
+        if(!errors.isEmpty()){
+            return res.status(400).send("Invalid message data.");
+        }
+
+        const {title, text} = req.body;
+
+        const updatedMessage = await messageModel.updateMessageById(req.params.id, {title,text});
+
+        if(!updatedMessage){
+            return res.status(404).send("Message not found.");
+        }
+
+        return res.redirect(`/messages/${updatedMessage.id}`)
+    } catch (error) {
+        next(error);
+    }
+}
+
+async function patchMessage(req, res, next) {
+    try {
+        const errors = validationResult(req);
+
+        if(!errors.isEmpty()){
+            return res.status(400).send("Invalid message data.");
+        }
+
+        const {title, text} = req.body;
+
+        const updatedMessage = await messageModel.patchMessageById(
+            req.params.id,
+            {title, text}
+        );
+
+        if(!updatedMessage){
+           return res.status(404).send("Message not found.");
+        }
+
+        return res.redirect(`/messages/${updatedMessage.id}`)
+    } catch (error) {
+        next(error);
+    }
+}
+
 module.exports = {
     getMessages,
     getNewMessage,
     postNewMessage,
     deleteMessage,
     getMessageById,
+    putMessage,
+    patchMessage,
 }
