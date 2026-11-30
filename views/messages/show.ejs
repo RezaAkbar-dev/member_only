@@ -21,6 +21,12 @@
         <%= new Date(message.created_at).toLocaleString() %>
     </p>
 
+    <% if (currentUser && currentUser.is_admin) { %>
+        <a href="/messages/<%= message.id %>/edit">
+            Edit Message
+        </a>
+    <% } %>
+
     <a href="/messages">Back to messages</a>
 </body>
 </html>

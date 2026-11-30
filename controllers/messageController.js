@@ -142,6 +142,29 @@ async function patchMessage(req, res, next) {
     }
 }
 
+async function getEditMessage(req, res, next){
+    try {
+        const errors = validationResult(req);
+
+        if(!errors.isEmpty()){
+            return res.status(400).send("Invalid message ID.");
+        }
+
+        const message = await messageModel.getMessageId(req.params.id);
+
+        if(!message){
+            return res.status(404).send("Message not found.");
+        }
+
+        return res.render("messages/edit", {
+            message,
+            errors: []
+        })
+    } catch (error) {
+        next(error);
+    }
+}
+
 module.exports = {
     getMessages,
     getNewMessage,
@@ -150,4 +173,5 @@ module.exports = {
     getMessageById,
     putMessage,
     patchMessage,
+    getEditMessage,
 }

@@ -27,6 +27,13 @@ messageRouter.post(
 );
 
 messageRouter.get(
+    "/:id/edit",
+    requireAdmin,
+    messageIdValidation,
+    messageController.getEditMessage
+)
+
+messageRouter.get(
     "/:id",
     messageIdValidation,
     messageController.getMessageById
