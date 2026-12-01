@@ -15,6 +15,7 @@ const path = require("path");
 const authRouter = require("./routes/authRouter");
 const membershipRouter = require("./routes/membershipRouter");
 const messageRouter = require("./routes/messageRouter");
+const messageApiRouter = require("./routes/api/v1/messageApiRouter");
 const methodOverride = require("method-override");
 
 const indexRouter = require("./routes/indexRouter");
@@ -73,6 +74,7 @@ app.use("/",indexRouter);
 app.use("/",authRouter);
 app.use("/", membershipRouter);
 app.use("/messages", messageRouter);
+app.use("/api/v1/messages", messageApiRouter);
 
 app.use((req,res) => {
     res.status(404).send("Page not found");
