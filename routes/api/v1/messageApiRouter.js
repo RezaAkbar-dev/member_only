@@ -1,6 +1,8 @@
 const {Router} = require("express");
 const messageApiController = require("../../../controllers/api/v1/messageApiController");
 const { messageIdValidation } = require("../../../validators/messageDeleteValidator");
+const { requireAuth } = require("../../../middlewares/authMiddleware");
+const { messageValidation } = require("../../../validators/messageValidator");
 
 const messageApiRouter = Router();
 
@@ -12,7 +14,14 @@ messageApiRouter.get(
 messageApiRouter.get(
     "/:id",
     messageIdValidation,
-    messageApiController.geMessageById
+    messageApiController.getMessageById
+);
+
+messageApiRouter.post(
+    "/",
+    requireAuth,
+    messageValidation,
+    messageApiController.createMessage
 );
 
 module.exports = messageApiRouter;

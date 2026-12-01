@@ -14,7 +14,7 @@ async function getMessages(req, res, next){
     }
 }
 
-async function geMessageById(req, res, next){
+async function getMessageById(req, res, next){
     try {
         const errors = validationResult(req);
 
@@ -40,7 +40,37 @@ async function geMessageById(req, res, next){
     }
 }
 
+async function createMessage(req, res, next){
+    try {
+        const errors = validationResult(req);
+
+        if(!errors.isEmpty()){
+            return res.status(400).json({
+                 errors: errors.array(),
+            })
+        }
+
+        const {title, text} = req.body;
+
+        const userId = req.user.id;
+
+        const newMessage = await messageModel.createMessage({
+            title,
+            text,
+            userId
+        });
+
+        return res.status(201).json({
+            message: "Message created successfully.",
+            data:newMessage
+        });
+    } catch (error) {
+        next(error);
+    }
+}
+
 module.exports = {
     getMessages,
-    geMessageById,
+    getMessageById,
+    createMessage,
 }
