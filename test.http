@@ -7,6 +7,11 @@ email=reza.test@example.com&password=Members123!
 
 ###
 
+### 1b. Request logout
+POST http://localhost:3000/log-out
+
+###
+
 ### 2. Pengujian PUT (Update seluruh field)
 # Cookie session dari langkah 1 otomatis ikut terkirim di sini
 PUT http://localhost:3000/messages/3

@@ -1,12 +1,15 @@
 const {Router} = require("express");
 const messageApiController = require("../../../controllers/api/v1/messageApiController");
 const { messageIdValidation } = require("../../../validators/messageDeleteValidator");
-const { requireAuth, requireAdmin } = require("../../../middlewares/authMiddleware");
 const { messageValidation } = require("../../../validators/messageValidator");
 const {
     putMessageValidation,
     patchMessageValidation,
 } = require("../../../validators/messageUpdateValidator");
+const {
+    requireApiAuth,
+    requireApiAdmin,
+} = require("../../../middlewares/apiAuthMiddleware");
 
 
 const messageApiRouter = Router();
@@ -24,14 +27,14 @@ messageApiRouter.get(
 
 messageApiRouter.post(
     "/",
-    requireAuth,
+    requireApiAuth,
     messageValidation,
     messageApiController.createMessage
 );
 
 messageApiRouter.put(
     "/:id",
-    requireAdmin,
+    requireApiAdmin,
     messageIdValidation,
     putMessageValidation,
     messageApiController.updateMessage
@@ -39,7 +42,7 @@ messageApiRouter.put(
 
 messageApiRouter.patch(
     "/:id",
-    requireAdmin,
+    requireApiAdmin,
     messageIdValidation,
     patchMessageValidation,
     messageApiController.patchMessage
@@ -47,7 +50,7 @@ messageApiRouter.patch(
 
 messageApiRouter.delete(
     "/:id",
-    requireAdmin,
+    requireApiAdmin,
     messageIdValidation,
     messageApiController.deleteMessage
 )
