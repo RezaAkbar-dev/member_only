@@ -130,10 +130,37 @@ async function patchMessage(req, res, next){
     }
 }
 
+async function deleteMessage(req, res, next){
+    try {
+        const errors = validationResult(req);
+
+        if(!errors.isEmpty()){
+            return res.status(400).json({
+                errors:errors.array(),
+            })
+        }
+
+        const deleted = await messageModel.deleteMessageById(req.params.id);
+
+        if(!deleted){
+            return res.status(404).json({
+                error: "Message not found.",
+            })
+        }
+
+        return res.status(200).json({
+            message: "Message deleted successfully.",
+        })
+    } catch (error) {
+        next(error);
+    }
+}
+
 module.exports = {
     getMessages,
     getMessageById,
     createMessage,
     updateMessage,
     patchMessage,
+    deleteMessage,
 }

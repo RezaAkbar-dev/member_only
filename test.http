@@ -99,3 +99,18 @@ Content-Type: application/json
   "title": "Judul setelah PUT API Salah",
   "text": "Seluruh isi pesan diperbarui Salah."
 }
+
+###
+
+### 8.testing delete API message
+DELETE http://localhost:3000/api/v1/messages/3
+
+###
+
+### 8c. id tidak ada
+DELETE http://localhost:3000/api/v1/messages/999999
+
+###
+
+### 8c. id tidak ada
+DELETE http://localhost:3000/api/v1/messages/abc

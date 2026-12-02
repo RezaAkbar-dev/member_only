@@ -45,4 +45,11 @@ messageApiRouter.patch(
     messageApiController.patchMessage
 )
 
+messageApiRouter.delete(
+    "/:id",
+    requireAdmin,
+    messageIdValidation,
+    messageApiController.deleteMessage
+)
+
 module.exports = messageApiRouter;
