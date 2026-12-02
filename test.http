@@ -67,3 +67,35 @@ Content-Type: application/json
   "title": "Testing POST API",
   "text": "Pesan ini dibuat melalui REST API."
 }
+
+###
+
+### 7.testing api put message
+PUT http://localhost:3000/api/v1/messages/3
+Content-Type: application/json
+
+{
+  "title": "Judul setelah PUT API",
+  "text": "Seluruh isi pesan diperbarui."
+}
+
+###
+
+### 7b.testing api patch message
+PATCH http://localhost:3000/api/v1/messages/3
+Content-Type: application/json
+
+{
+    "title": "Judul setelah PATCH API"
+}
+
+### 
+
+### 7c.testing api put dengan data tidak ada
+PUT http://localhost:3000/api/v1/messages/99999
+Content-Type: application/json
+
+{
+  "title": "Judul setelah PUT API Salah",
+  "text": "Seluruh isi pesan diperbarui Salah."
+}

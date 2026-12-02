@@ -69,8 +69,71 @@ async function createMessage(req, res, next){
     }
 }
 
+async function updateMessage(req, res, next){
+    try {
+        const errors = validationResult(req);
+
+        if(!errors.isEmpty()){
+            return res.status(400).json({
+                errors:errors.array(),
+            })
+        }
+
+        const {title, text} = req.body;
+
+        const updatedMessage = await messageModel.updateMessageById(req.params.id, {title, text});
+
+        if(!updatedMessage){
+            return res.status(404).json({
+                error: "Message not found.",
+            })
+        }
+
+        return res.status(200).json({
+            message: "Message updated successfully.",
+            data: updatedMessage,
+        });
+    } catch (error) {
+        next(error)
+    }
+}
+
+async function patchMessage(req, res, next){
+    try {
+        const errors = validationResult(req);
+
+        if(!errors.isEmpty()){
+            return res.status(400).json({
+                errors:errors.array(),
+            })
+        }
+
+        const {title, text} = req.body;
+
+        const updatedMessage = await messageModel.patchMessageById(
+            req.params.id,
+            {title, text}
+        );
+
+        if(!updatedMessage){
+            return res.status(404).json({
+                error: "Message not found.",
+            });
+        }
+
+        return res.status(200).json({
+            message:"Message partially updated successfully.",
+            data:updatedMessage,
+        })
+    } catch (error) {
+        next(error);
+    }
+}
+
 module.exports = {
     getMessages,
     getMessageById,
     createMessage,
+    updateMessage,
+    patchMessage,
 }
