@@ -119,3 +119,19 @@ DELETE http://localhost:3000/api/v1/messages/999999
 
 ### 8c. id tidak ada
 DELETE http://localhost:3000/api/v1/messages/abc
+
+###
+
+### 9.API auth login
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{
+    "email": "reza.test@example.com",
+    "password": "Members123!"
+}
+
+###
+
+### 10.api get identification dengan jwt middleware
+GET /api/v1/auth/me
