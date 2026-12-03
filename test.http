@@ -134,4 +134,58 @@ Content-Type: application/json
 ###
 
 ### 10.api get identification dengan jwt middleware
-GET /api/v1/auth/me
+GET http://localhost:3000/api/v1/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0IiwiaWF0IjoxNzk2MjY1MjQxLCJleHAiOjE3OTYyNjYxNDF9.xiN6Erp7BuHboKsjCAk8alSlN7yCzL1YddQ1_DezNtc
+
+###
+
+### 10c. api get identification dengan jwt middleware(wrong token)
+GET http://localhost:3000/api/v1/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCadsfa
+
+###
+
+### 11. testing post create message API with token
+POST http://localhost:3000/api/v1/messages
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0IiwiaWF0IjoxNzk2MjY4MTQ2LCJleHAiOjE3OTYyNjkwNDZ9.fPs3rCCAHAfUEzYfLbwr2sESPGZgkRJEuuJBRkaXUFE 
+Content-Type: application/json
+
+{
+  "title": "Testing POST API with token",
+  "text": "Pesan ini dibuat melalui REST API."
+}
+
+###
+
+### 12.testing api put message with token
+PUT http://localhost:3000/api/v1/messages/5
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0IiwiaWF0IjoxNzk2MjY4MTQ2LCJleHAiOjE3OTYyNjkwNDZ9.fPs3rCCAHAfUEzYfLbwr2sESPGZgkRJEuuJBRkaXUFE
+
+{
+  "title": "Judul setelah PUT API with token",
+  "text": "Seluruh isi pesan diperbarui."
+}
+
+###
+
+### 12.testing api put message with wrong token
+PUT http://localhost:3000/api/v1/messages/5
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1asf
+
+{
+  "title": "Judul setelah PUT API with wrong token",
+  "text": "Seluruh isi pesan diperbarui."
+}
+
+###
+
+### 13.testing api patch message with token
+PATCH http://localhost:3000/api/v1/messages/5
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0IiwiaWF0IjoxNzk2MjY5MjE2LCJleHAiOjE3OTYyNzAxMTZ9.W8TsoCaqfU-83jpV4fOHfdtGIGqrrBVXJvZiDys2Vp8
+Content-Type: application/json
+
+{
+    "title": "Judul setelah PATCH API with token"
+}

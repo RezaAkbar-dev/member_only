@@ -7,9 +7,9 @@ const {
     patchMessageValidation,
 } = require("../../../validators/messageUpdateValidator");
 const {
-    requireApiAuth,
-    requireApiAdmin,
-} = require("../../../middlewares/apiAuthMiddleware");
+    verifyJwt,
+    requireJwtAdmin,
+} = require("../../../middlewares/jwtAuthMiddleware");
 
 
 const messageApiRouter = Router();
@@ -27,32 +27,35 @@ messageApiRouter.get(
 
 messageApiRouter.post(
     "/",
-    requireApiAuth,
+    verifyJwt,
     messageValidation,
     messageApiController.createMessage
 );
 
 messageApiRouter.put(
     "/:id",
-    requireApiAdmin,
+    verifyJwt,
+    requireJwtAdmin,
     messageIdValidation,
     putMessageValidation,
     messageApiController.updateMessage
-)
+);
 
 messageApiRouter.patch(
     "/:id",
-    requireApiAdmin,
+    verifyJwt,
+    requireJwtAdmin,
     messageIdValidation,
     patchMessageValidation,
     messageApiController.patchMessage
-)
+);
 
 messageApiRouter.delete(
     "/:id",
-    requireApiAdmin,
+    verifyJwt,
+    requireJwtAdmin,
     messageIdValidation,
     messageApiController.deleteMessage
-)
+);
 
 module.exports = messageApiRouter;
