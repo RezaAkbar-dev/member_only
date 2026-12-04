@@ -1,6 +1,11 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const {validationResult} = require("express-validator");
+const refreshTokenModel = require("../../../models/refreshTokenModel");
+const {
+    generateRefreshToken,
+    getRefreshTokenExpiry,
+} = require("../../../utils/tokenUtils");
 
 const userModel = require("../../../models/userModel");
 
@@ -45,11 +50,21 @@ async function login(req, res, next){
             }
         );
 
+        const refreshToken = generateRefreshToken();
+        const refreshTokenExpiry = getRefreshTokenExpiry();
+
+        await refreshTokenModel.createRefreshToken(
+            user.id,
+            refreshToken,
+            refreshTokenExpiry
+        );
+
         return res.status(200).json({
             message: "Login successful.",
             tokenType:"Bearer",
             expiresIn: process.env.JWT_EXPIRES_IN || "15m",
             accessToken,
+            refreshToken,
             user:{
                 id: user.id,
                 first_name: user.first_name,
@@ -81,10 +96,59 @@ function logout(req, res){
     return res.status(200).json({
         message: "Logout successful. Please remove your access token.",
     });
-};
+}
+
+async function refresh(req, res, next){
+    try {
+        const {refreshToken} = req.body;
+
+        if(typeof refreshToken !== "string" ||
+            refreshToken.length === 0
+        ){
+            return res.status(400).json({
+                error: "Refresh token is required."
+            });
+        }
+
+        const storedToken = await refreshTokenModel.findValidRefreshToken(refreshToken);
+
+        if(!storedToken){
+            return res.status(401).json({
+                error: "Invalid or expired refresh token.",
+            });
+        }
+
+        const user = await userModel.findUserById(storedToken.user_id);
+
+        if(!user){
+            return res.status(401).json({
+                error: "User associated with this token no longer exists.",
+            });
+        }
+
+        const accessToken = jwt.sign(
+            {
+                sub: String(user.id),
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: process.env.JWT_EXPIRES_IN || "15m",
+            }
+        );
+
+        return res.status(200).json({
+            tokenType:"Bearer",
+            expiresIn: process.env.JWT_EXPIRES_IN || "15m",
+            accessToken,
+        });
+    } catch (error) {
+        return next(error);
+    }
+}
 
 module.exports = {
     login,
     getCurrentUser,
     logout,
+    refresh,
 }

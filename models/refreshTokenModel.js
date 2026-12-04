@@ -2,7 +2,7 @@ const crypto = require("node:crypto");
 const pool = require("../db/pool");
 
 function hashToken(token){
-    return crypto()
+    return crypto
         .createHash("sha256")
         .update(token)
         .digest("hex");
@@ -27,7 +27,7 @@ async function createRefreshToken(userId, token, expiresAt){
 async function findValidRefreshToken(token){
     const tokenHash = hashToken(token);
 
-    const result = pool.query(
+    const result = await pool.query(
         `
             SELECT id, user_id, expires_at
             FROM refresh_tokens
@@ -37,7 +37,7 @@ async function findValidRefreshToken(token){
         `,[tokenHash]
     );
 
-    return result.row[0];
+    return result.rows[0];
 }
 
 async function revokeRefreshToken(token){
@@ -54,4 +54,10 @@ async function revokeRefreshToken(token){
     );
 
     return result.rowCount > 0;
+}
+
+module.exports = {
+    createRefreshToken,
+    findValidRefreshToken,
+    revokeRefreshToken,
 }

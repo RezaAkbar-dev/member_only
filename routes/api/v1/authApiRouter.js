@@ -23,4 +23,9 @@ authApiRouter.post(
     authApiController.logout
 );
 
+authApiRouter.post(
+    "/refresh",
+    authApiController.refresh
+);
+
 module.exports = authApiRouter;
