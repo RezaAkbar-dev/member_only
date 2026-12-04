@@ -77,7 +77,14 @@ function getCurrentUser(req, res){
     })
 }
 
+function logout(req, res){
+    return res.status(200).json({
+        message: "Logout successful. Please remove your access token.",
+    });
+};
+
 module.exports = {
     login,
     getCurrentUser,
+    logout,
 }

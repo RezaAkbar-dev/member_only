@@ -9,12 +9,18 @@ authApiRouter.get(
     "/me",
     verifyJwt,
     authApiController.getCurrentUser
-)
+);
 
 authApiRouter.post(
     "/login",
     loginValidation,
     authApiController.login
-)
+);
+
+authApiRouter.post(
+    "/logout",
+    verifyJwt,
+    authApiController.logout
+);
 
 module.exports = authApiRouter;

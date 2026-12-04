@@ -189,3 +189,9 @@ Content-Type: application/json
 {
     "title": "Judul setelah PATCH API with token"
 }
+
+###
+
+### 14. testing logout api
+POST http://localhost:3000/api/v1/auth/logout
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0IiwiaWF0IjoxNzk2MjgwOTc2LCJleHAiOjE3OTYyODE4NzZ9.Ok9bSQLJmq77sscSWAorM4495fTvCGRQiydLdJM7I3k
