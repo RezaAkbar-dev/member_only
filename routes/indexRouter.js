@@ -12,5 +12,12 @@ indexRouter.get(
     indexController.getMembersPage
 );
 
+indexRouter.get(
+    "/jwt-demo",
+    (req, res) => {
+        res.render("jwt-demo")
+    }
+)
+
 module.exports = indexRouter;
 

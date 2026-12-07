@@ -213,5 +213,5 @@ POST http://localhost:3000/api/v1/auth/logout
 Content-Type: application/json
 
 {
-  "refreshToken": "41b5b389d799a719c16b670f7e918ee96f2f4a3bd0fc7fd8968ebfd90c488a89f9e6d984c96aed96ba1023d35f8e10573570ec2bc7009c02c42a2db24037f5c9"
+  "refreshToken": "375556a5ca669e56e6ac1d74e9e77d94cba0180b2571ca2d4772a1131f2a64dd035680e0769137b28abe43db31cdb869487175a50e0e8f6db04bfaa1cc313c64"
 }

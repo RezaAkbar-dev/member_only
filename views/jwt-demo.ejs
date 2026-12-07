@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JWT Demo</title>
+</head>
+<body>
+    <h1>JWT Authentication Demo</h1>
+
+    <section>
+        <h2>Login</h2>
+
+        <form id="loginForm">
+            <div>
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                >
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p id="loginResult"></p>
+    </section>
+
+    <section>
+        <h2>Current User</h2>
+
+        <button type="button" id="getMeButton">
+            Get My Profile
+        </button>
+
+        <pre id="profileResult"></pre>
+    </section>
+
+    <script src="/js/jwt-demo.js"></script>
+</body>
+</html>
