@@ -1,5 +1,7 @@
 const loginForm = document.querySelector('#loginForm');
 const loginResult = document.querySelector("#loginResult");
+const getMeButton = document.querySelector("#getMeButton");
+const profileResult = document.querySelector("#profileResult");
 
 let accessToken = null;
 
@@ -45,3 +47,38 @@ loginForm.addEventListener("submit", async(event)=>{
             "Unable to connect to the server.";
     }
 })
+
+getMeButton.addEventListener("click", async () => {
+    if(!accessToken){
+        profileResult.textContent = "Please login first.";
+
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/v1/auth/me",{
+            method:"GET",
+            headers:{
+                Authorization: `Bearer ${accessToken}`,
+            },
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){
+             profileResult.textContent =
+                data.error || "Failed to get profile.";
+
+            return;
+        }
+
+        profileResult.textContent =
+            JSON.stringify(data.data, null, 2);
+
+    } catch (error) {
+        console.error("Profile error:", error);
+
+        profileResult.textContent =
+            "Unable to connect to the server.";
+    }
+});
