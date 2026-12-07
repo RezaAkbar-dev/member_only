@@ -92,10 +92,33 @@ function getCurrentUser(req, res){
     })
 }
 
-function logout(req, res){
-    return res.status(200).json({
-        message: "Logout successful. Please remove your access token.",
-    });
+async function logout(req, res){
+    try {
+        const {refreshToken} = req.body;
+
+        if( 
+            typeof refreshToken !== "string" ||
+            refreshToken.length === 0
+        ) {
+            return res.status(400).json({
+                error: "Refresh token is required.",
+            }); 
+        }
+
+        const revoked = await refreshTokenModel.revokeRefreshToken(refreshToken);
+
+        if (!revoked) {
+            return res.status(401).json({
+                error: "Invalid or already revoked refresh token.",
+            });
+        }
+
+        return res.status(200).json({
+        message: "Logout successful.",
+        });
+    } catch (error) {
+        return next(error);
+    }
 }
 
 async function refresh(req, res, next){
@@ -110,21 +133,37 @@ async function refresh(req, res, next){
             });
         }
 
-        const storedToken = await refreshTokenModel.findValidRefreshToken(refreshToken);
+        // const storedToken = await refreshTokenModel.findValidRefreshToken(refreshToken);
 
-        if(!storedToken){
+        // if(!storedToken){
+        //     return res.status(401).json({
+        //         error: "Invalid or expired refresh token.",
+        //     });
+        // }
+
+        const newRefreshToken = generateRefreshToken();
+        const newRefreshTokenExpiry = getRefreshTokenExpiry();
+
+        const rotation = await refreshTokenModel.rotateRefreshToken(
+            refreshToken,
+            newRefreshToken,
+            newRefreshTokenExpiry,
+        )
+
+        if (rotation.status !== "success") {
             return res.status(401).json({
-                error: "Invalid or expired refresh token.",
+                error: "Invalid refresh token. Please log in again.",
             });
         }
 
-        const user = await userModel.findUserById(storedToken.user_id);
-
+        const user = await userModel.findUserById(rotation.userId);
+        
         if(!user){
             return res.status(401).json({
                 error: "User associated with this token no longer exists.",
             });
         }
+
 
         const accessToken = jwt.sign(
             {
@@ -137,9 +176,11 @@ async function refresh(req, res, next){
         );
 
         return res.status(200).json({
+            message: "Token refreshed successfully.",
             tokenType:"Bearer",
             expiresIn: process.env.JWT_EXPIRES_IN || "15m",
             accessToken,
+            refreshToken: newRefreshToken,
         });
     } catch (error) {
         return next(error);

@@ -19,7 +19,6 @@ authApiRouter.post(
 
 authApiRouter.post(
     "/logout",
-    verifyJwt,
     authApiController.logout
 );
 
