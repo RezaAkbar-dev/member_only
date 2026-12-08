@@ -2,6 +2,8 @@ const loginForm = document.querySelector('#loginForm');
 const loginResult = document.querySelector("#loginResult");
 const getMeButton = document.querySelector("#getMeButton");
 const profileResult = document.querySelector("#profileResult");
+const logoutButton = document.querySelector("#logoutButton");
+const logoutResult = document.querySelector("#logoutResult")
 
 let accessToken = null;
 
@@ -139,3 +141,33 @@ async function fetchWithAuth(url, options = {}) {
         credentials: "same-origin",
     });
 }
+
+logoutButton.addEventListener("click",  async () => {
+    try {
+        const response = await fetch("/api/v1/auth/logout",{
+            method:"POST",
+            credentials: "same-origin",
+        })
+
+        const data = await response.json();
+
+        if(!response.ok){
+            logoutResult.textContent =
+                data.error || "Logout failed.";
+
+            return;
+        }
+
+        accessToken = null;
+
+        profileResult.textContent = "";
+
+        logoutResult.textContent = data.message;
+
+        console.log("Logout successful.");
+    } catch (error) {
+        console.error("Logout error:", error);
+
+        loginResult.textContent =  "Unable to connect to the server.";
+    }
+})
