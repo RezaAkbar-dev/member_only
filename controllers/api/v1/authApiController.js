@@ -6,6 +6,7 @@ const {
     generateRefreshToken,
     getRefreshTokenExpiry,
 } = require("../../../utils/tokenUtils");
+const refreshCookieOptions = require("../../../utils/refreshCookie");
 
 const userModel = require("../../../models/userModel");
 
@@ -59,12 +60,17 @@ async function login(req, res, next){
             refreshTokenExpiry
         );
 
+        res.cookie(
+            "refreshToken",
+            refreshToken,
+            refreshCookieOptions
+        )
+
         return res.status(200).json({
             message: "Login successful.",
             tokenType:"Bearer",
             expiresIn: process.env.JWT_EXPIRES_IN || "15m",
             accessToken,
-            refreshToken,
             user:{
                 id: user.id,
                 first_name: user.first_name,
@@ -94,7 +100,7 @@ function getCurrentUser(req, res){
 
 async function logout(req, res){
     try {
-        const {refreshToken} = req.body;
+        const refreshToken = req.cookies.refreshToken;
 
         if( 
             typeof refreshToken !== "string" ||
@@ -113,6 +119,11 @@ async function logout(req, res){
             });
         }
 
+        res.clearCookie("refreshToken", {
+            ...refreshCookieOptions,
+            maxAge: undefined,
+        });
+
         return res.status(200).json({
         message: "Logout successful.",
         });
@@ -123,7 +134,7 @@ async function logout(req, res){
 
 async function refresh(req, res, next){
     try {
-        const {refreshToken} = req.body;
+        const refreshToken = req.cookies.refreshToken;
 
         if(typeof refreshToken !== "string" ||
             refreshToken.length === 0
@@ -175,12 +186,17 @@ async function refresh(req, res, next){
             }
         );
 
+        res.cookie(
+            "refreshToken",
+            newRefreshToken,
+            refreshCookieOptions
+        );
+
         return res.status(200).json({
             message: "Token refreshed successfully.",
             tokenType:"Bearer",
             expiresIn: process.env.JWT_EXPIRES_IN || "15m",
             accessToken,
-            refreshToken: newRefreshToken,
         });
     } catch (error) {
         return next(error);

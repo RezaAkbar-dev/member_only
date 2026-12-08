@@ -200,11 +200,6 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0IiwiaWF0I
 
 ### 15. testing refresh token api
 POST http://localhost:3000/api/v1/auth/refresh
-Content-Type: application/json
-
-{
-    "refreshToken": "41b5b389d799a719c16b670f7e918ee96f2f4a3bd0fc7fd8968ebfd90c488a89f9e6d984c96aed96ba1023d35f8e10573570ec2bc7009c02c42a2db24037f5c9"
-}
 
 ###
 

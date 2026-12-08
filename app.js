@@ -6,6 +6,7 @@ if (!process.env.SESSION_SECRET) {
 
 const session = require("express-session")
 const PgSession = require("connect-pg-simple")(session);
+const cookieParser = require("cookie-parser");
 
 const pool = require("./db/pool");
 const passport = require("./config/passport");
@@ -29,6 +30,7 @@ app.set("views", path.join(__dirname,"views"));
 
 app.use(express.urlencoded({extended:true}));
 app.use(express.json());
+app.use(cookieParser());
 app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname,"public")));
 
