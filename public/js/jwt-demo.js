@@ -15,6 +15,7 @@ loginForm.addEventListener("submit", async(event)=>{
     try {
         const response = await fetch("/api/v1/auth/login",{
             method:"POST",
+            credentials: "same-origin",
             headers:{
                 "Content-Type": "application/json",
             },
@@ -56,11 +57,8 @@ getMeButton.addEventListener("click", async () => {
     }
 
     try {
-        const response = await fetch("/api/v1/auth/me",{
-            method:"GET",
-            headers:{
-                Authorization: `Bearer ${accessToken}`,
-            },
+        const response = await fetchWithAuth("/api/v1/auth/me", {
+            method: "GET",
         });
 
         const data = await response.json();
@@ -82,3 +80,62 @@ getMeButton.addEventListener("click", async () => {
             "Unable to connect to the server.";
     }
 });
+
+async function refreshAccessToken(){
+    try {
+        const response = await fetch("/api/v1/auth/refresh",{
+            method:"POST",
+            credentials: "same-origin",
+        })
+
+        const data = await response.json();
+
+        if(!response.ok){
+            console.error("Refresh failed:", data.error);
+            return false;
+        }
+
+        accessToken = data.accessToken;
+
+        console.log("Access token successfully refreshed.");
+
+        return true;
+    } catch (error) {
+        console.error("Refresh error:", error);
+        return false;
+    }
+}
+
+async function fetchWithAuth(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        headers:{
+            ...options.headers,
+            Authorization:`Bearer ${accessToken}`,
+        },
+        credentials:"same-origin",
+    })
+
+    if(response.status !== 401){
+        return response;
+    }
+
+    const refreshed = await refreshAccessToken();
+
+    if (!refreshed){
+        accessToken = null;
+
+        console.log("Session expired. Please login again.");
+
+        return response;
+    }
+
+    return fetch(url, {
+         ...options,
+        headers: {
+            ...options.headers,
+            Authorization: `Bearer ${accessToken}`,
+        },
+        credentials: "same-origin",
+    });
+}
